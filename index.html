@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction to AI & ML - MCA 1st Semester</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFEA;
+            color: #004D55;
+        }
+        .brand-teal { color: #00CECB; }
+        .brand-red { color: #FF5E5B; }
+        .bg-brand-dark-teal { background-color: #007380; }
+        .bg-brand-off-white { background-color: #FFFFEA; }
+        .border-brand-teal { border-color: #00CECB; }
+        .text-brand-dark-teal { color: #007380; }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .hero-title {
+            font-weight: 900;
+            font-size: 3rem;
+            line-height: 1.1;
+        }
+        @media (min-width: 768px) {
+            .hero-title {
+                font-size: 5rem;
+            }
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+        <div id="slides" class="relative">
+            <!-- Welcome -->
+            <div class="slide" style="display:block">
+                <header class="text-center my-12 md:my-20">
+                    <h1 class="hero-title text-brand-dark-teal">Welcome to Your Future in Tech</h1>
+                    <p class="text-2xl md:text-3xl mt-2 font-semibold">You are starting your MCA at a pivotal moment. The technology sector is expanding at an unprecedented rate, offering incredible opportunities for skilled professionals. The foundation you build here will launch you into a dynamic and rewarding career.</p>
+                    <div class="mt-6 mb-6">
+                        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-lg inline-block">
+                            <strong>"The future belongs to those who learn more skills and combine them in creative ways."</strong><br>
+                            <em>- Robert Greene</em>
+                        </div>
+                    </div>
+                </header>
+            </div>
+
+            <!-- About -->
+            <div class="slide" style="display:none">
+                <section class="card max-w-3xl mx-auto my-16">
+                    <img src="https://shethmehul.github.io/resume/03_Headshot.jfif" alt="Presenter Photo" class="mx-auto mb-4 rounded-full border-2 border-brand-teal" style="width:120px;height:120px;object-fit:cover;">
+                    <h2 class="text-3xl font-bold mb-4 text-brand-dark-teal text-center">Mehul Sheth</h2>
+                    <ul class="list-disc list-inside text-lg mb-4">
+                        <li><b>Experience:</b> 18+ years in Technology & Leadership</li>
+                        <li><b>Expertise:</b> Development, Performance Engineering, Cloud Cost Optimization, Data Engineering & AI/ML</li>
+                        <li><b>Global Reach:</b> Worked in India, Singapore and Switzerland</li>
+                        <li><b>Focus:</b> Delivering High-Impact, Innovative Solutions</li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- Slido Role -->
+             <div class="slide" style="display:none">
+                <iframe src="https://wall.sli.do/event/crJFFWNf5zhrPNSa86HRgR/?section=77c0454d-86e8-496e-9d68-f5c569b904c6" height="100%" width="100%" frameBorder="0" style="min-height: 560px;" allow="clipboard-write" title="Slido"></iframe></body>
+             </div>
+            
+            <!-- Industry -->
+            <div class="slide" style="display:none">
+                <section class="card max-w-3xl mx-auto my-16">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div class="bg-white rounded-lg shadow-md p-8 text-center">
+                            <h3 class="text-2xl font-bold text-[#073B4C] mb-4">India's Tech Industry Growth</h3>
+                            <p class="text-7xl font-black text-[#06D6A0] mb-2">15.5%</p>
+                            <p class="text-gray-600 font-bold">Projected Growth Last Year</p>
+                            <p class="text-gray-500 mt-4">This growth translates to hundreds of thousands of new jobs annually, and you are positioning yourself perfectly to be a part of it.</p>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <h3 class="text-2xl font-bold text-[#073B4C] text-center mb-4">Tech Market Composition</h3>
+                            <p class="text-gray-500 text-center mb-4">The Indian tech market is diverse, with IT services forming the largest segment. Your MCA degree will open doors across all these areas.</p>
+                            <div class="chart-container">
+                                <canvas id="marketCompositionChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!--Cloud-->
+            <div class="slide" style="display:none">
+     <section id="cloud-computing" class="mb-16">
+                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="card">
+                        <h3 class="text-2xl font-bold mb-3">Cloud Computing</h3>
+                        <p class="mb-3">Cloud computing is the on-demand availability of computer system resources, especially data storage and computing power, without direct active management by the user. It allows for flexible and scalable access to powerful infrastructure, which is essential for training and deploying large-scale AI models.</p>
+                        <h4 class="text-xl font-bold mt-6 mb-2">Major Providers & Their Services</h4>
+                        <ul class="list-disc list-inside space-y-4">
+                           <li><strong class="text-brand-dark-teal">Amazon Web Services (AWS):</strong>
+                                <span class="block text-sm mt-1">Key Services: **Amazon EC2** (virtual servers), **Amazon S3** (object storage), **Amazon SageMaker** (ML platform).</span>
+                           </li>
+                           <li><strong class="text-brand-dark-teal">Google Cloud Platform (GCP):</strong>
+                                <span class="block text-sm mt-1">Key Services: **Google Compute Engine** (virtual machines), **Google Cloud Storage** (storage), **Vertex AI** (ML platform).</span>
+                           </li>
+                           <li><strong class="text-brand-dark-teal">Microsoft Azure:</strong>
+                                <span class="block text-sm mt-1">Key Services: **Azure Virtual Machines**, **Azure Blob Storage**, **Azure Machine Learning**.</span>
+                           </li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <div class="chart-container">
+                            <h3 class="text-xl font-bold text-center mb-4">Cloud Market Share (Q1 2024 Est.)</h3>
+                            <canvas id="marketShareChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            </div> 
+
+            <!-- What is AI -->
+            <div class="slide" style="display:none">
+                <section class="card max-w-3xl mx-auto my-16">
+                    <h2 class="text-3xl font-bold mb-4 text-brand-dark-teal">What is Artificial Intelligence (AI)?</h2>
+                    <ul class="list-disc list-inside text-lg mb-4">
+                        <li>AI is the science of making computers think and act like humans.</li>
+                        <li>It enables machines to learn, reason, and solve problems.</li>
+                        <li>Examples: Chatbots, self-driving cars, facial recognition.</li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- What is ML -->
+            <div class="slide" style="display:none">
+                <section class="card max-w-3xl mx-auto my-16">
+                    <h2 class="text-3xl font-bold mb-4 text-brand-dark-teal">What is Machine Learning (ML)?</h2>
+                    <ul class="list-disc list-inside text-lg mb-4">
+                        <li>ML is a subset of AI focused on teaching machines to learn from data.</li>
+                        <li>Instead of programming rules, we provide data and let the machine find patterns.</li>
+                        <li>Examples: Spam detection, movie recommendations, voice assistants.</li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- Pillars of ML -->
+            <div class="slide" style="display:none">
+                <section id="ml-types" class="mb-16">
+                    <h2 class="text-3xl font-bold text-center mb-8 text-brand-dark-teal">The Three Pillars of Machine Learning</h2>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="card">
+                            <h3 class="text-2xl font-bold mb-3 text-brand-dark-teal">1. Supervised Learning</h3>
+                            <p class="mb-4">This is learning with a "teacher." The algorithm is trained on a dataset where the "right answers" (labels) are already known. The goal is to learn the mapping from input to output.</p>
+                            <div class="chart-container">
+                                <canvas id="supervisedChart" width="300" height="200"></canvas>
+                            </div>
+                            <p class="text-center mt-2 text-sm font-medium">Example: Classifying emails as spam or not spam based on labeled examples.</p>
+                        </div>
+                        <div class="card">
+                            <h3 class="text-2xl font-bold mb-3 text-brand-dark-teal">2. Unsupervised Learning</h3>
+                            <p class="mb-4">Here, there's no teacher. The algorithm explores unlabeled data to find hidden patterns or intrinsic structures on its own, such as grouping similar items together.</p>
+                            <div class="chart-container">
+                                <canvas id="unsupervisedChart" width="300" height="200"></canvas>
+                            </div>
+                            <p class="text-center mt-2 text-sm font-medium">Example: Grouping customers into different segments based on their purchasing behavior.</p>
+                        </div>
+                        <div class="card">
+                            <h3 class="text-2xl font-bold mb-3 text-brand-dark-teal">3. Reinforcement Learning</h3>
+                            <p class="mb-4">This is learning through trial and error. An "agent" learns to make decisions by performing actions in an environment to achieve a goal and receiving rewards or penalties.</p>
+                            <div class="chart-container flex items-center justify-center p-4">
+                                <div class="text-center font-semibold">
+                                    <div class="p-3 bg-teal-100 rounded-full mb-2 inline-block">Agent</div>
+                                    <div>&darr; <span class="text-red-500 font-bold">Action</span> &darr;</div>
+                                    <div class="p-3 bg-gray-200 rounded-lg my-2 inline-block">Environment</div>
+                                    <div>&darr; <span class="text-green-500 font-bold">Reward/Penalty</span> &darr;</div>
+                                    <div class="p-3 bg-teal-100 rounded-full mt-2 inline-block">New State</div>
+                                </div>
+                            </div>
+                            <p class="text-center mt-2 text-sm font-medium">Example: Training an AI to play a game, where it gets rewards for winning.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Why AI&ML -->
+            <div class="slide" style="display:none">
+                <section class="card max-w-3xl mx-auto my-16">
+                    <h2 class="text-3xl font-bold mb-4 text-brand-dark-teal">Why Learn AI & ML?</h2>
+                    <ul class="list-disc list-inside text-lg mb-4">
+                        <li>AI & ML are transforming industries: healthcare, finance, education, and more.</li>
+                        <li>Skills in AI/ML open doors to exciting careers and research opportunities.</li>
+                        <li>They help solve real-world problems and improve lives.</li>
+                    </ul>
+                </section>
+            </div>
+            
+            <!-- How Machines Learn -->
+            <div class="slide" style="display:none">
+                <section class="card max-w-3xl mx-auto my-16">
+                    <h2 class="text-3xl font-bold mb-4 text-brand-dark-teal">How Machines Learn</h2>
+                                <section id="ml-pipeline" class="mb-16 card">
+                <p class="text-center max-w-2xl mx-auto mb-10">Machine Learning isn't magic; it's a structured process. The ML pipeline shows the journey from raw data to a predictive model that can be used to make decisions in the real world.</p>
+                <div class="flex flex-col md:flex-row justify-around items-center space-y-4 md:space-y-0 md:space-x-4">
+                    <div class="text-center">
+                        <div class="bg-brand-off-white p-4 rounded-lg border-2 border-brand-teal shadow-md w-40 h-24 flex items-center justify-center"><p class="font-semibold">Data Collection</p></div>
+                    </div>
+                    <div class="text-5xl text-brand-teal hidden md:block">&rarr;</div>
+                    <div class="text-5xl text-brand-teal md:hidden">&darr;</div>
+                    <div class="text-center">
+                        <div class="bg-brand-off-white p-4 rounded-lg border-2 border-brand-teal shadow-md w-40 h-24 flex items-center justify-center"><p class="font-semibold">Model Training</p></div>
+                    </div>
+                     <div class="text-5xl text-brand-teal hidden md:block">&rarr;</div>
+                     <div class="text-5xl text-brand-teal md:hidden">&darr;</div>
+                    <div class="text-center">
+                        <div class="bg-brand-off-white p-4 rounded-lg border-2 border-brand-teal shadow-md w-40 h-24 flex items-center justify-center"><p class="font-semibold">Model Evaluation</p></div>
+                    </div>
+                     <div class="text-5xl text-brand-teal hidden md:block">&rarr;</div>
+                     <div class="text-5xl text-brand-teal md:hidden">&darr;</div>
+                    <div class="text-center">
+                        <div class="bg-red-500 text-white p-4 rounded-lg shadow-lg w-40 h-24 flex items-center justify-center"><p class="font-bold">Deployment</p></div>
+                    </div>
+                </div>
+            </section>
+                </section>
+            </div>
+
+            <!-- Applications -->
+            <div class="slide" style="display:none">
+                <section class="card max-w-3xl mx-auto my-16">
+                    <h2 class="text-3xl font-bold mb-4 text-brand-dark-teal">Popular AI & ML Applications</h2>
+                    <ul class="list-disc list-inside text-lg mb-4">
+                        <li>Image and speech recognition</li>
+                        <li>Medical diagnosis</li>
+                        <li>Language translation</li>
+                        <li>Personalized recommendations</li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- Slido Company -->
+             <div class="slide" style="display:none">
+                <iframe src="https://wall.sli.do/event/hZ93kjmbrLRhvQFm3E6H41/?section=e510f846-c4d8-46a1-b5b4-0abbfea20080" height="100%" width="100%" frameBorder="0" style="min-height: 560px;" allow="clipboard-write" title="Slido"></iframe></body>
+             </div>
+
+            <!-- Conclusion -->
+            <div class="slide" style="display:none">
+                <section class="card max-w-3xl mx-auto my-16">
+                    <h2 class="text-3xl font-bold mb-4 text-brand-dark-teal">Ready to build the future?</h2>
+                    <p class="mt-2">Now is the perfect time to start learning. The journey into AI and Machine Learning begins with curiosity and a single line of code.</p>
+                </section>
+            </div>
+
+            <!-- Thanks -->
+            <div class="slide" style="display:none">
+                <section class="card max-w-3xl mx-auto my-16">
+                    <h2 class="text-2xl font-bold text-brand-dark-teal">CIMDR, Sangli</h2>
+                    <p class="mt-2">Thank you so much to Mr. Amit Sir for the kind invitation</p>
+                </section>
+                <section class="card max-w-3xl mx-auto my-16">
+                    <h2 class="text-2xl font-bold text-brand-dark-teal">Reach Out</h2>
+                    <p class="mt-2"><b>Portfolio:</b> https://shethmehul.github.io/resume/</p>
+                    <p class="mt-2"><b>Presentation:</b> https://shethmehul.github.io/CIMDR_20250903/</p>
+                </section>
+            </div>
+
+            <!-- Navigation -->
+            <div id="slide-nav" class="fixed left-0 bottom-0 w-full flex justify-between items-center px-8 py-6 z-50" style="box-shadow: 0 -2px 8px rgba(0,0,0,0.08);">
+                <button id="prevBtn" class="bg-brand-dark-teal text-white px-6 py-2 rounded-lg font-bold" style="visibility:hidden">Previous</button>
+                <button id="nextBtn" class="bg-brand-dark-teal text-white px-6 py-2 rounded-lg font-bold">Next</button>
+            </div>
+        </div>
+        <footer class="text-center my-12">
+                <div class="mt-6 text-lg text-gray-700">
+                    <div>Presenter: <strong>Mehul Sheth</strong></div>
+                    <div>Date: <strong>03 Sep 2025</strong></div>
+                    <div>Audience: <strong>CIMDR, MCA I - 2025</strong></div>
+                </div>
+        </footer>
+    </div>
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.style.display = (i === index) ? 'block' : 'none';
+            });
+            prevBtn.style.visibility = (index === 0) ? 'hidden' : 'visible';
+            nextBtn.style.visibility = (index === slides.length - 1) ? 'hidden' : 'visible';
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        });
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        });
+
+        showSlide(currentSlide);
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Chart color definitions (from AIML.html)
+            const brandColors = {
+                red: '#FF5E5B',
+                lightGray: '#D8D8D8',
+                offWhite: '#FFFFEA',
+                teal: '#00CECB',
+                darkTeal: '#007380'
+            };
+
+            // Tooltip callback (from AIML.html)
+            const tooltipTitleCallback = {
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                    return label.join(' ');
+                                } else {
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+
+            // Supervised Chart
+            new Chart(document.getElementById('supervisedChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Not Spam', 'Spam'],
+                    datasets: [{
+                        label: 'Email Classification',
+                        data: [85, 15],
+                        backgroundColor: [brandColors.teal, brandColors.red],
+                        borderColor: brandColors.offWhite,
+                        borderWidth: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { ...tooltipTitleCallback.plugins,
+                        legend: {
+                            position: 'top',
+                        }
+                    }
+                }
+            });
+
+            // Unsupervised Chart
+            new Chart(document.getElementById('unsupervisedChart'), {
+                type: 'scatter',
+                data: {
+                    datasets: [
+                        {
+                            label: 'Customer Segment 1',
+                            data: Array.from({length: 20}, () => ({x: Math.random() * 50, y: Math.random() * 50})),
+                            backgroundColor: brandColors.red
+                        },
+                        {
+                            label: 'Customer Segment 2',
+                            data: Array.from({length: 20}, () => ({x: 50 + Math.random() * 50, y: 50 + Math.random() * 50})),
+                            backgroundColor: brandColors.teal
+                        },
+                        {
+                            label: 'Customer Segment 3',
+                            data: Array.from({length: 20}, () => ({x: 20 + Math.random() * 50, y: 60 + Math.random() * 40})),
+                            backgroundColor: brandColors.darkTeal
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    ...tooltipTitleCallback,
+                    scales: {
+                        x: {
+                            display: false,
+                        },
+                        y: {
+                            display: false
+                        }
+                    },
+                    plugins: { ...tooltipTitleCallback.plugins,
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+            const chartColors = {
+                red: '#FF6B6B',
+                yellow: '#FFD166',
+                green: '#06D6A0',
+                blue: '#118AB2',
+                darkBlue: '#073B4C',
+                font: 'Inter'
+            };
+            const globalChartOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: {
+                            font: {
+                                family: chartColors.font
+                            },
+                            color: chartColors.darkBlue
+                        }
+                    },
+                    tooltip: {
+                        titleFont: { family: chartColors.font },
+                        bodyFont: { family: chartColors.font },
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                  return label.join(' ');
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            };
+            const marketCompositionCanvas = document.getElementById('marketCompositionChart');
+            if (marketCompositionCanvas) {
+                const marketCompositionCtx = marketCompositionCanvas.getContext('2d');
+                new Chart(marketCompositionCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['IT Services', 'Business Process Management', 'Software Products & Engineering', 'Hardware'],
+                        datasets: [{
+                            label: 'Market Share',
+                            data: [52, 21, 19, 8],
+                            backgroundColor: [chartColors.blue, chartColors.green, chartColors.yellow, chartColors.red],
+                            borderColor: '#FFFFFF',
+                            borderWidth: 4,
+                            hoverOffset: 8
+                        }]
+                    },
+                    options: { ...globalChartOptions }
+                });
+            }
+            new Chart(document.getElementById('marketShareChart'), {
+            type: 'pie',
+            data: {
+                labels: ['AWS', 'Azure', 'GCP', 'Others'],
+                datasets: [{
+                    label: 'Market Share',
+                    data: [31, 24, 11, 34],
+                    backgroundColor: [brandColors.red, brandColors.darkTeal, '#249ea9', brandColors.lightGray],
+                    borderColor: brandColors.offWhite,
+                    borderWidth: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { ...tooltipTitleCallback.plugins,
+                    legend: { position: 'right' }
+                }
+            }
+        });
+            // Add similar DOMContentLoaded wrappers for other charts if needed
+        });
+
+        
+    </script>
+</body>
+</html>
